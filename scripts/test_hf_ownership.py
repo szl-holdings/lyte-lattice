@@ -1106,13 +1106,13 @@ class DynamicOwnershipContract(OwnershipContract):
 class ReviewedSourceAdmission(unittest.TestCase):
     def test_reviewed_commit_and_whole_workflow_identity_are_explicit(self):
         self.assertEqual(owner.REVIEWED_PUBLISHER_COMMIT,
-                         'dd3198d427d2a28dd060b54f4de693ab4f39a9ca')
+                         '6a057e609851f18ec855dc430482ca014fa3b622')
         self.assertEqual(owner.DYNAMIC_PUBLISHER_BLOB,
                          '5d938ce3406ca6464c290e42bb31723017afa23c')
         self.assertEqual(owner.DYNAMIC_ENTRYPOINT_BLOB,
                          '431cf201e7e268f18ac3d4f0dace1c71ac49b6a8')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS[owner.WORKFLOW_PATH],
-                         'ad029ab35e92c91e153358882944949066e0a4a3')
+                         'df78f023c5485d8aae8226dd4c831e4e7ce6b17d')
         self.assertEqual(len(owner.DYNAMIC_DEPENDENCY_BLOBS) + 2, 23)
         self.assertEqual(owner.SOURCE_REQUIRED_CHECKS, REQUIRED_CHECKS)
 
@@ -1126,11 +1126,11 @@ class ReviewedSourceAdmission(unittest.TestCase):
         copies of the registry. The exact-blob gate must name them.
         """
         self.assertEqual(owner.REVIEWED_PUBLISHER_COMMIT,
-                         'dd3198d427d2a28dd060b54f4de693ab4f39a9ca')
+                         '6a057e609851f18ec855dc430482ca014fa3b622')
         self.assertEqual(owner.DYNAMIC_PUBLISHER_BLOB,
                          '5d938ce3406ca6464c290e42bb31723017afa23c')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS[owner.WORKFLOW_PATH],
-                         'ad029ab35e92c91e153358882944949066e0a4a3')
+                         'df78f023c5485d8aae8226dd4c831e4e7ce6b17d')
         self.assertEqual(owner.DYNAMIC_ENTRYPOINT_BLOB,
                          '431cf201e7e268f18ac3d4f0dace1c71ac49b6a8')
         self.assertEqual(len(owner.DYNAMIC_DEPENDENCY_BLOBS) + 2, 23)
