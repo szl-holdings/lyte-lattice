@@ -51,24 +51,28 @@ target changes in that commit. The Lyte publisher blob was still
 ### Workflow bytes admitted now
 
 `.github/workflows/hf-sync.yml` moves from
-`2dd856466cf59ffb5e4eafb95803144e74348168` to
-`ad029ab35e92c91e153358882944949066e0a4a3`. That blob is first present at
-a11oy `891d77597c7f` (#3935) and is still the file at `dd3198d4`. Relative to
-`2dd85646` the complete diff is:
+`ad029ab35e92c91e153358882944949066e0a4a3` to
+`df78f023c5485d8aae8226dd4c831e4e7ce6b17d`. That blob is first present at
+a11oy `6e44661bab` (a11oy #3770 via .github #1074) and is the file at
+`6a057e609851f18ec855dc430482ca014fa3b622`. Relative to
+`ad029ab35e92c91e153358882944949066e0a4a3` the complete diff is:
 
-- **`publish-vertical-flagships`.** The same one-line harden-runner pin as
-  #3876. The job condition, needs, concurrency, `HUGGING_FACE_HUB_TOKEN`
-  secret, entrypoint command, and absence of `SZL_FLAGSHIP_SCOPE` are
-  unchanged. The job stays 125 lines. Lyte-lattice's own caller already pins
-  this same harden-runner commit.
-- **`readiness-verdict`, `execution-readiness`, and `relock`.** These jobs are
-  not on the Lyte publisher route. They add `if: always()` artifact uploads
-  named `canonical-a11oy-passive-${{ github.run_id }}-current` and
-  `canonical-a11oy-readiness-${{ github.run_id }}-current` (`overwrite: true`)
-  and point the later downloads at those aliases. The attempt-scoped uploads
-  remain. No permission, secret, scope, or Space write changes. The hunks
-  arrived in a11oy #3861 (`79677d41ded4`, blob `e53c6dc63d6c41c0522650e5e8331772b894f4ac`)
-  and #3935 (`891d77597c7f`, blob `ad029ab35e92c91e153358882944949066e0a4a3`).
+- **'deploy-source-bind-attest'.** The reusable workflow pin moves from
+  'szl-holdings/.github/.github/workflows/reusable-hf-deploy.yml@5f140bab' to
+  '@816b832' (.github #1074). Four new inputs bind the
+  publisher-generated release manifest: 'release-manifest-file'
+  ('.szl-release-manifest.json' committed placeholder), 'release-served-artifact'
+  ('console/index.html'), 'release-api-contract' ('docs/api-contract.md'),
+  and 'release-model-identity-args' ('A11OY_ALLOY_GGUF_REPO@A11OY_ALLOY_GGUF_REV').
+  No permission, secret, scope, or Space write changes; the smoke-path set is
+  unchanged. The prior admitted move ('2dd85646' to 'ad029ab3': #3876
+  harden-runner pin plus #3861/#3935 rerun evidence aliases) stays in the cumulative
+  history.
+
+Admission review 2026-11-30: estate ops seat with resident Kimi Pro advisory
+(GO, high confidence, no gate weakening, no authority expansion); all 20 pinned
+closure scripts plus publisher and entrypoint verified byte-identical between
+the prior admission and a11oy main 6a057e6098 before re-admitting the workflow blob.
 
 ### Lyte publisher bytes admitted now
 

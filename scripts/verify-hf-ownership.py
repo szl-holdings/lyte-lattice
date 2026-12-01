@@ -26,9 +26,16 @@ SOURCE_REQUIRED_CHECKS = (
     'responsive-overflow', 'bundle-budget', 'container-build', 'container-smoke',
     'source-binding',
 )
-# Reviewed A11oy closure, including the full workflow and the default
-# estate publisher route. The deploy job adds A11oy release-manifest inputs.
-# See docs/lyte-publisher-admission.md for the exact per-file review.
+# Reviewed immutable szl-holdings/a11oy blobs. The complete closure was reviewed
+# at REVIEWED_PUBLISHER_COMMIT, including the native presentation and Sentra
+# observation-budget helpers loaded by the generated-flagship route. Against
+# dd3198d4, one blob changed: the workflow (reusable-hf-deploy.yml pin bump
+# 5f140bab to 816b832 plus four release-manifest inputs for the
+# publisher-generated release manifest, a11oy #3770 via .github #1074).
+# The publisher, entrypoint, 17 source gates, and both pinned controllers
+# are unchanged.
+# Admission scope and reviewed identities: docs/lyte-publisher-admission.md.
+# A new publisher, entrypoint, route or closure file requires a separate review.
 REVIEWED_PUBLISHER_COMMIT = '6a057e609851f18ec855dc430482ca014fa3b622'
 PUBLISHER_PATH = 'scripts/hf_publish_lyte_enterprise.py'
 ENTRYPOINT_PATH = 'scripts/hf_publish_vertical_flagships_v4.py'
