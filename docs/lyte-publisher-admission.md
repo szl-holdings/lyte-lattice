@@ -1,5 +1,26 @@
 # Canonical Lyte publisher source admission
 
+## Workflow review at `6a057e609851f18ec855dc430482ca014fa3b622`
+
+[Run 46521033462](https://github.com/szl-holdings/lyte-lattice/actions/runs/46521033462)
+rejected the whole workflow at the exact-blob check. GitHub verifies the
+signature on the inspected A11oy commit. Compared with the November 25
+admission, 22 of 23 files match byte for byte. Only `.github/workflows/hf-sync.yml`
+changed, from `ad029ab35e92c91e153358882944949066e0a4a3` to
+`df78f023c5485d8aae8226dd4c831e4e7ce6b17d`.
+
+The complete YAML diff changes one job, `deploy`, whose target is
+`SZLHOLDINGS/a11oy`. It advances the reusable deploy workflow from
+`5f140bab8adb64fe25252d8832b67b1f43a56c36` to
+`816b83265b2eb5e4b73f6dab21e67eb28d53381f` and supplies four release inputs.
+They identify the manifest, served HTML, API contract, and model revision
+binding. The job retains its previous condition, dependencies, permissions,
+secrets and existing inputs. The `publish-vertical-flagships` job and every
+publisher code file used by the Lyte verifier match the preceding admission.
+The verifier continues to require the entire workflow blob and all 23 exact
+file identities. This review covers Lyte source ownership.
+
+
 ## Closure admission at `dd3198d427d2a28dd060b54f4de693ab4f39a9ca`
 
 GitHub reports a valid verified signature for this A11oy commit. Compared with

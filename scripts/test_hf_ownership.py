@@ -1116,15 +1116,8 @@ class ReviewedSourceAdmission(unittest.TestCase):
         self.assertEqual(len(owner.DYNAMIC_DEPENDENCY_BLOBS) + 2, 23)
         self.assertEqual(owner.SOURCE_REQUIRED_CHECKS, REQUIRED_CHECKS)
 
-    def test_run_45632842303_requires_the_measured_a11oy_main_closure(self):
-        """Run 45632842303 refused a11oy main before any source-evidence read.
-
-        The checked-out workflow blob was 46d91291729b9496ebbffe0499d89661f15fda48
-        (a11oy #3876, 0d611051): one harden-runner pin in publish-vertical-flagships.
-        a11oy main dd3198d4, reviewed for admission, binds workflow ad029ab3 and
-        Lyte publisher 5d938ce3. These literals are the measured Git blobs, not
-        copies of the registry. The exact-blob gate must name them.
-        """
+    def test_run_46521033462_requires_the_reviewed_a11oy_workflow(self):
+        """Bind the full workflow after review of the A11oy deploy job."""
         self.assertEqual(owner.REVIEWED_PUBLISHER_COMMIT,
                          '6a057e609851f18ec855dc430482ca014fa3b622')
         self.assertEqual(owner.DYNAMIC_PUBLISHER_BLOB,
