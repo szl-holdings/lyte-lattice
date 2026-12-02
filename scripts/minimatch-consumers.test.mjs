@@ -21,16 +21,32 @@ for (const consumer of consumers) {
     const child = spawnSync(process.execPath, ["--max-old-space-size=128", "-e", `
       const { Minimatch } = require(process.argv[1]);
       const pattern = Array(8).fill('**/../a/b').join('/');
-      const matcher = new Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 });
-      process.stdout.write(JSON.stringify({ patterns: matcher.set.length,
-        matches: matcher.match(Array(8).fill('../a/b').join('/')) }));
+      const options = { optimizationLevel: 2, braceExpandMax: 64 };
+      const ordinary = new Minimatch('src/**/*.ts', options);
+      if (!ordinary.match('src/deep/widget.ts') || ordinary.match('src/widget.js')) {
+        throw new Error('ordinary glob matching changed');
+      }
+      try {
+        const matcher = new Minimatch(pattern, options);
+        process.stdout.write(JSON.stringify({ patterns: matcher.set.length,
+          matches: matcher.match(Array(8).fill('../a/b').join('/')) }));
+      } catch (error) {
+        // Patched releases may reject excessive expansion rather than truncate it.
+        if (!(error instanceof RangeError) || error.message !== "optimizationLevel 2: too many patterns from '**/..'") throw error;
+        process.stdout.write(JSON.stringify({ rejected: true }));
+      }
     `, modulePath], { encoding: "utf8", timeout: 5000, maxBuffer: 16384 });
     assert.ifError(child.error);
     assert.equal(child.signal, null);
     assert.equal(child.status, 0, child.stderr);
     const result = JSON.parse(child.stdout);
-    assert.ok(result.patterns <= 64, `preprocessing expanded to ${result.patterns} patterns`);
-    assert.equal(result.matches, true);
+    if (result.rejected === true) {
+      assert.deepEqual(result, { rejected: true });
+    } else {
+      assert.ok(Number.isInteger(result.patterns) && result.patterns > 0 && result.patterns <= 64,
+        `preprocessing expanded to ${result.patterns} patterns`);
+      assert.equal(result.matches, true);
+    }
   });
 }
 
