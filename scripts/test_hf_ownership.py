@@ -1106,24 +1106,28 @@ class DynamicOwnershipContract(OwnershipContract):
 class ReviewedSourceAdmission(unittest.TestCase):
     def test_reviewed_commit_and_whole_workflow_identity_are_explicit(self):
         self.assertEqual(owner.REVIEWED_PUBLISHER_COMMIT,
-                         '6a057e609851f18ec855dc430482ca014fa3b622')
+                         '8877e762e89ea0c23f13b4da7c9265c043492ddd')
         self.assertEqual(owner.DYNAMIC_PUBLISHER_BLOB,
                          '5d938ce3406ca6464c290e42bb31723017afa23c')
         self.assertEqual(owner.DYNAMIC_ENTRYPOINT_BLOB,
                          '431cf201e7e268f18ac3d4f0dace1c71ac49b6a8')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS[owner.WORKFLOW_PATH],
-                         'df78f023c5485d8aae8226dd4c831e4e7ce6b17d')
+                         '42f268c889fa235b1e8342152f12f7944971c432')
+        self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS['scripts/hf_publish_vertical_flagships_v4_impl.py'],
+                         'a0926abb76732250ed00ff27af949b43c5dcda15')
         self.assertEqual(len(owner.DYNAMIC_DEPENDENCY_BLOBS) + 2, 23)
         self.assertEqual(owner.SOURCE_REQUIRED_CHECKS, REQUIRED_CHECKS)
 
     def test_run_46521033462_requires_the_reviewed_a11oy_workflow(self):
         """Bind the full workflow after review of the A11oy deploy job."""
         self.assertEqual(owner.REVIEWED_PUBLISHER_COMMIT,
-                         '6a057e609851f18ec855dc430482ca014fa3b622')
+                         '8877e762e89ea0c23f13b4da7c9265c043492ddd')
         self.assertEqual(owner.DYNAMIC_PUBLISHER_BLOB,
                          '5d938ce3406ca6464c290e42bb31723017afa23c')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS[owner.WORKFLOW_PATH],
-                         'df78f023c5485d8aae8226dd4c831e4e7ce6b17d')
+                         '42f268c889fa235b1e8342152f12f7944971c432')
+        self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS['scripts/hf_publish_vertical_flagships_v4_impl.py'],
+                         'a0926abb76732250ed00ff27af949b43c5dcda15')
         self.assertEqual(owner.DYNAMIC_ENTRYPOINT_BLOB,
                          '431cf201e7e268f18ac3d4f0dace1c71ac49b6a8')
         self.assertEqual(len(owner.DYNAMIC_DEPENDENCY_BLOBS) + 2, 23)

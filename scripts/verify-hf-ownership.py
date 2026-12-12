@@ -29,14 +29,17 @@ SOURCE_REQUIRED_CHECKS = (
 # Reviewed immutable szl-holdings/a11oy blobs. The complete closure was reviewed
 # at REVIEWED_PUBLISHER_COMMIT, including the native presentation and Sentra
 # observation-budget helpers loaded by the generated-flagship route. Against
-# dd3198d4, one blob changed: the workflow (reusable-hf-deploy.yml pin bump
-# 5f140bab to 816b832 plus four release-manifest inputs for the
-# publisher-generated release manifest, a11oy #3770 via .github #1074).
-# The publisher, entrypoint, 17 source gates, and both pinned controllers
-# are unchanged.
+# 6a057e60, two blobs changed: the workflow (LAP 119 post-deploy execution-pin
+# refresh and fresh repository-variable reads at handoff, a11oy #4213) and the
+# generated-flagship overlay (source-side canonical SZL-ESTATE-CARD:v2 banner
+# injection and fail-closed marker validation for terra/sentra/counsel/finance,
+# a11oy #4201 via fe6f150). The pin helpers run outside the flagship publishing
+# job and stay outside its derived execution closure.
+# The other 21 blobs, including the publisher, entrypoint, 17 source gates and
+# both pinned controllers, are unchanged; the closure remains 23 files.
 # Admission scope and reviewed identities: docs/lyte-publisher-admission.md.
 # A new publisher, entrypoint, route or closure file requires a separate review.
-REVIEWED_PUBLISHER_COMMIT = '6a057e609851f18ec855dc430482ca014fa3b622'
+REVIEWED_PUBLISHER_COMMIT = '8877e762e89ea0c23f13b4da7c9265c043492ddd'
 PUBLISHER_PATH = 'scripts/hf_publish_lyte_enterprise.py'
 ENTRYPOINT_PATH = 'scripts/hf_publish_vertical_flagships_v4.py'
 WORKFLOW_PATH = '.github/workflows/hf-sync.yml'
@@ -47,7 +50,7 @@ DYNAMIC_ENTRYPOINT_BLOB = '431cf201e7e268f18ac3d4f0dace1c71ac49b6a8'
 # the Lyte publisher, then the combined vertical-services publisher. Bind that
 # whole route, plus the workflow job's own source, plan and completion gates.
 DYNAMIC_DEPENDENCY_BLOBS = {
-    WORKFLOW_PATH: 'df78f023c5485d8aae8226dd4c831e4e7ce6b17d',
+    WORKFLOW_PATH: '42f268c889fa235b1e8342152f12f7944971c432',
     'scripts/szl_release_guard.py': 'f6c7bc02df02076388be5fa0b6949d8929cc2ba2',
     'scripts/lyte_enterprise_live_contract.py': '494116f65b24ea5b8a516abde31668be2248cbf4',
     'scripts/hf_existing_space_guard.py': 'ebab5d507ba589bb64d01a45bf32a03c2b52cb45',
@@ -55,7 +58,7 @@ DYNAMIC_DEPENDENCY_BLOBS = {
     'scripts/estate_repair_dispatch.py': '0ba5f87268c43b60cb85fd0bcc519b6be7b94633',
     'scripts/estate_child_completion.py': '202a41f5557fa5c9a121729e8e7b07fb271917e2',
     # Generated-flagship route (Terra, Sentra, Counsel, Finance shells).
-    'scripts/hf_publish_vertical_flagships_v4_impl.py': '421188ba9e1dcce78bf2503e4b10ead3e126bded',
+    'scripts/hf_publish_vertical_flagships_v4_impl.py': 'a0926abb76732250ed00ff27af949b43c5dcda15',
     'scripts/_hf_publish_vertical_flagships_v4_impl_base.py': '419931621a3d7de4da233840762761c4207007f5',
     'scripts/hf_finance_read_proxy.py': '56ec9cd7df6eef37e59395ce35e010637487211c',
     'scripts/hf_flagship_runtime_contract.py': 'd9394a81a7407ca36e55ed1b068fbf11f3b2acc8',

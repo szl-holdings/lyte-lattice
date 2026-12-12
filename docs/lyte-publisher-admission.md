@@ -1,5 +1,111 @@
 # Canonical Lyte publisher source admission
 
+## Combined LAP 119 re-admission at `8877e762e89ea0c23f13b4da7c9265c043492ddd` (2026-12-11)
+
+GitHub reports a valid verified signature for this A11oy commit. At
+review time A11oy main first stood exactly at this anchor and then
+advanced to a newer head; the seat re-resolved all 23 registered blobs at
+the newer main head as well and they are byte-identical to the reviewed
+closure, so the anchor remains the review record and the newer checkout
+is recorded here. Compared with the previous review anchor
+`6a057e609851f18ec855dc430482ca014fa3b622`, 21 of the 23 reviewed blobs
+are byte-identical and exactly two changed:
+
+| Admitted path | Blob at `6a057e60` | Blob at `8877e762` |
+|---|---|---|
+| `.github/workflows/hf-sync.yml` | `df78f023c5485d8aae8226dd4c831e4e7ce6b17d` | `42f268c889fa235b1e8342152f12f7944971c432` |
+| `scripts/hf_publish_vertical_flagships_v4_impl.py` | `421188ba9e1dcce78bf2503e4b10ead3e126bded` | `a0926abb76732250ed00ff27af949b43c5dcda15` |
+
+Both changed blobs were re-resolved at the exact reviewed snapshot and
+independently recomputed with `git hash-object` from the exact byte
+streams, including line endings.
+
+### Workflow change (LAP 119, a11oy #4213)
+
+`hf-sync.yml` adds a post-deploy `execution-pin-refresh` job and fresh
+repository-variable reads at `execution-handoff` (a11oy #4213). After a
+successful deploy it re-admits exact protected main, requires the
+measured revision to match the attested SHA, and refreshes
+`A11OY_EXECUTION_HF_REVISION` and `A11OY_EXECUTION_BOOT_ID` through
+`.github/scripts/advance_execution_pins.py` with read-back verification
+and best-effort rollback. The handoff reads the three execution
+variables through the REST API at handoff time
+(`.github/scripts/read_execution_pins.py`) rather than the earlier `vars`
+snapshot. `publish-vertical-flagships` is unchanged: condition,
+dependencies, permissions, secrets, publisher command, entry point
+invocation, scope selection and action pins are identical to the
+previous admission. The pin helpers run in other jobs, stay outside the
+derived Lyte publisher execution closure, and are not registered; the
+closure remains 23 files. The two steps newly receiving
+`secrets.SZL_ORG_PAT` are step-scoped repository-variable reads and
+writes, not a new Lyte or HF credential, and are not added to
+`publish-vertical-flagships`.
+
+### Generated-flagship overlay change (a11oy #4201 via `fe6f150`)
+
+`scripts/hf_publish_vertical_flagships_v4_impl.py` changes
+`421188ba9e1dcce78bf2503e4b10ead3e126bded` to
+`a0926abb76732250ed00ff27af949b43c5dcda15` in a11oy
+`fe6f150926a2a4f41039a7a0cf6b7729da48c90d` (2026-12-06T12:47:11Z, a11oy
+#4201, parent `95af39aa1c8ce95864434a2d92d7d4f715ad964b`, GitHub
+signature verified: valid). The +25/-1 diff injects the canonical
+`SZL-ESTATE-CARD:v2` banner into the generated README rendering for the
+existing `terra`, `sentra`, `counsel` and `finance` Spaces: the banner is
+inserted once after the YAML front matter and before the presentation
+lead when absent, passes through byte-exact when already canonical, and
+`_estate_banner_state` fails closed (`ValueError`) on partial,
+duplicated, or noncanonical marker states. No import, subprocess, network
+call, credential, target, scope, or publisher/entrypoint identity
+changes. The commit merged between the two review anchors, which is why
+it was outside the LAP 119 diff first reviewed. The verifier's fail-fast
+on the stale workflow blob masked this drift while the workflow entry was
+wrong; the corrected pre-landing identity check re-resolves all 23 blobs
+at the review anchor and at the current main head and no longer depends
+on that ordering.
+
+### Admission review record
+
+2026-12-11: estate ops seat under owner CTO green light (lap
+PR-DRAIN-FA4TK-V3) with resident Kimi Pro advisory reviews, nonces
+`SZL-KIMI-LAP-FA4TKV2-READMIT-3EA3F533` (parent verdict: ADMIT for the
+workflow re-admission) and
+`SZL-KIMI-LAP-FA4TKV2-READMIT-ADDENDUM-7C1B4E9A` (addendum verdict:
+ADMIT-WITH-CONDITIONS for one combined atomic landing of both blobs;
+advisory-never-gating). Seat-run validation: 23-blob identity check at
+the anchor (21 match, 2 updated) and re-resolved byte-identical at the
+current main head; `git hash-object` recomputation of both changed
+blobs from exact bytes; anchor commit signature verified; offline suite
+`python -I scripts/test_hf_ownership.py` green
+(`scripts/hf-ownership-requirements.txt` installed); the lyte-lattice
+`hf-deploy` run on the landing commit performs the live read-only
+ownership validation and its identity is recorded in the lap receipts
+under mesh/2026-12-11/ouroboros/pr-drain-fa4tk-v3/ in
+SZLHOLDINGS/wave-logs. The old registry rejected the new workflow
+(lyte-lattice main red since 2026-12-07, e.g. runs 47936982694,
+48211440220, 48810991120) and the stale impl entry would have rejected
+`a0926abb...` next; the corrected registry accepts the exact reviewed
+23-file closure and still fails closed on mutations, unknown workflows,
+missing files, and extra registered files.
+
+A11oy operational evidence, recorded without gating this source
+admission: at the reviewed anchor the deploy, source-bind and attestation
+checks report success, while the new `execution-pin-refresh` check
+reports failure. That failure sits in the A11oy execution-handoff lane
+disclosed below; it does not create a new Lyte write lane and does not
+affect source ownership.
+
+This admission covers Lyte source ownership only. It does not authorize
+the LAP 119 runtime path, prove a green A11oy handoff, or cure the
+disclosed A11oy operational risks (PIN_ATTESTED_REVISION_MISMATCH
+exposure, missing `if: always()` on the pin-refresh artifact step,
+best-effort rollback limits, externally mutable estate-banner-v2.svg).
+A rendering exception in the generated-flagship publisher, which runs
+before Lyte in the same estate process, can prevent Lyte publication:
+an availability risk, not an authority change. A successful Lyte
+delegation receipt establishes source authority only, not banner
+rendering, generated-card publication, handoff, or runtime readiness.
+
+
 ## Workflow review at `6a057e609851f18ec855dc430482ca014fa3b622`
 
 [Run 46521033462](https://github.com/szl-holdings/lyte-lattice/actions/runs/46521033462)
@@ -290,7 +396,7 @@ Lyte and fails closed. So does any non-literal scope value.
 
 | Path | Git blob | Role |
 | --- | --- | --- |
-| `.github/workflows/hf-sync.yml` | `df78f023c5485d8aae8226dd4c831e4e7ce6b17d` | Workflow; job invokes the entrypoint with the default scope |
+| `.github/workflows/hf-sync.yml` | `42f268c889fa235b1e8342152f12f7944971c432` | Workflow; job invokes the entrypoint with the default scope |
 | `scripts/hf_publish_vertical_flagships_v4.py` | `431cf201e7e268f18ac3d4f0dace1c71ac49b6a8` | Entrypoint and scope dispatch |
 | `scripts/hf_publish_lyte_enterprise.py` | `5d938ce3406ca6464c290e42bb31723017afa23c` | Lyte publisher (`SZLHOLDINGS/lyte`) |
 | `scripts/szl_release_guard.py` | `f6c7bc02df02076388be5fa0b6949d8929cc2ba2` | Lyte release primitive |
@@ -299,7 +405,7 @@ Lyte and fails closed. So does any non-literal scope value.
 | `scripts/hf_exact_main_ownership.py` | `6e95133ac74f0d05d5372ed68022a691ceaa15c2` | Job gate: exact protected main |
 | `scripts/estate_repair_dispatch.py` | `0ba5f87268c43b60cb85fd0bcc519b6be7b94633` | Job gate: approved vertical plan |
 | `scripts/estate_child_completion.py` | `202a41f5557fa5c9a121729e8e7b07fb271917e2` | Job gate: completion receipt |
-| `scripts/hf_publish_vertical_flagships_v4_impl.py` | `421188ba9e1dcce78bf2503e4b10ead3e126bded` | Generated-flagship overlay (runs before Lyte) |
+| `scripts/hf_publish_vertical_flagships_v4_impl.py` | `a0926abb76732250ed00ff27af949b43c5dcda15` | Generated-flagship overlay (runs before Lyte) |
 | `scripts/_hf_publish_vertical_flagships_v4_impl_base.py` | `419931621a3d7de4da233840762761c4207007f5` | Generated-flagship writer |
 | `scripts/hf_finance_read_proxy.py` | `56ec9cd7df6eef37e59395ce35e010637487211c` | Finance projection emitted into the Space app |
 | `scripts/hf_flagship_runtime_contract.py` | `d9394a81a7407ca36e55ed1b068fbf11f3b2acc8` | Generated Space Dockerfile and requirements |
