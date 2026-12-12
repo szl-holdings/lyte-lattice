@@ -16,3 +16,10 @@ This package is a BIND hologram console. It is not the flagship and not an ATO.
   `HF_TOKEN` or any other provider credential to this repository.
 
 Apache-2.0. Copyright 2026 SZL Holdings.
+
+## Reporting a Vulnerability
+
+Report suspected vulnerabilities privately to security@szlholdings.com,
+or via the GitHub private advisory form:
+
+https://github.com/szl-holdings/lyte-lattice/security/advisories/new
