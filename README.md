@@ -81,6 +81,10 @@ broker, a GPU cluster, or a Hub-certified trainer.
 | Proof origin | [a11oy.net](https://a11oy.net) |
 | Authority manifest | [estate/alignment.v1.json](https://github.com/szl-holdings/.github/blob/main/estate/alignment.v1.json) |
 
+## Scope and data boundary
+
+This repository contains the named-frontier hologram and presentation work. Its clinical status and acceptance of patient data or PHI are UNKNOWN; no non-clinical or synthetic-only boundary is stated.
+
 ## Source → runtime
 
 A11oy's `scripts/hf_publish_vertical_flagships_v4.py` delegates Lyte to
@@ -196,3 +200,13 @@ node --experimental-strip-types --test src/lib/grok-contract.test.ts src/lib/com
 ```
 
 Apache-2.0 · Doctrine v11 LOCKED · Copyright 2026 SZL Holdings.
+
+
+
+## What this is NOT
+
+- It is not a second flagship, production certificate, broker, GPU cluster, or Hub-certified trainer.
+- Generation metadata is not live runtime evidence; runtime readback is separate and runtime status is UNKNOWN.
+- The generation receipt does not attest live publication or independent product verification.
+- A signature proves scoped integrity and origin, not accuracy, safety, performance, compliance, or authorization.
+- The retired standalone target stays retired. There is no GPU dispatch or invented energy, and Λ remains Conjecture 1.
