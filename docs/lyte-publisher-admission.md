@@ -1,5 +1,28 @@
 # Canonical Lyte publisher source admission
 
+## Proposed LAP 120 re-admission at `65eb8162e9adc844c22bbafe644de237a008adf3` (2026-12-14) - PENDING HUMAN REVIEW
+
+Draft only. A11oy main advanced past the LAP 119 anchor `8877e762` and two of
+the 23 registered blobs changed; the other 21 are byte-identical at `65eb8162`
+(re-resolved with `git rev-parse <commit>:<path>`).
+
+| Admitted path | Blob at `8877e762` | Blob at `65eb8162` |
+|---|---|---|
+| `.github/workflows/hf-sync.yml` | `42f268c889fa235b1e8342152f12f7944971c432` | `51785d4363aaa7044c698fda64c80b7a7b0c27a9` |
+| `scripts/hf_publish_vertical_flagships_v4.py` | `431cf201e7e268f18ac3d4f0dace1c71ac49b6a8` | `a880b18a9ffef789886ad1b395fbaedc562d4b81` |
+
+Upstream changes in `8877e762..65eb8162` for these paths:
+
+- a11oy #4414 (`95ca5aa9`): stage the passive readiness verdict with `if: always()`.
+- a11oy #4403 (`67c76bcf`): **adds a `workflow_run` trigger on "Solo Green Merge"
+  (completed, success only), so publishing also runs after a solo-green-lane merge,
+  not only on push. This changes when publication triggers; review it most closely.**
+- a11oy #4425 (`1ab511ad`): `mkdir -p` the evidence dir and retain the readiness
+  artifact with `if: always()`.
+- a11oy #4410 (`5867058d`): the entrypoint admits four named Sentra runtime files
+  (`LICENSE`, `szl_content_address.py`, `szl_dsse.py`, `szl_logging.py`) in the
+  exact-set publication contract; no new imports.
+
 ## Combined LAP 119 re-admission at `8877e762e89ea0c23f13b4da7c9265c043492ddd` (2026-12-11)
 
 GitHub reports a valid verified signature for this A11oy commit. At
@@ -396,8 +419,8 @@ Lyte and fails closed. So does any non-literal scope value.
 
 | Path | Git blob | Role |
 | --- | --- | --- |
-| `.github/workflows/hf-sync.yml` | `42f268c889fa235b1e8342152f12f7944971c432` | Workflow; job invokes the entrypoint with the default scope |
-| `scripts/hf_publish_vertical_flagships_v4.py` | `431cf201e7e268f18ac3d4f0dace1c71ac49b6a8` | Entrypoint and scope dispatch |
+| `.github/workflows/hf-sync.yml` | `51785d4363aaa7044c698fda64c80b7a7b0c27a9` | Workflow; job invokes the entrypoint with the default scope |
+| `scripts/hf_publish_vertical_flagships_v4.py` | `a880b18a9ffef789886ad1b395fbaedc562d4b81` | Entrypoint and scope dispatch |
 | `scripts/hf_publish_lyte_enterprise.py` | `5d938ce3406ca6464c290e42bb31723017afa23c` | Lyte publisher (`SZLHOLDINGS/lyte`) |
 | `scripts/szl_release_guard.py` | `f6c7bc02df02076388be5fa0b6949d8929cc2ba2` | Lyte release primitive |
 | `scripts/lyte_enterprise_live_contract.py` | `494116f65b24ea5b8a516abde31668be2248cbf4` | Lyte live contract |
