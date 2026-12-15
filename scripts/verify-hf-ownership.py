@@ -39,18 +39,18 @@ SOURCE_REQUIRED_CHECKS = (
 # both pinned controllers, are unchanged; the closure remains 23 files.
 # Admission scope and reviewed identities: docs/lyte-publisher-admission.md.
 # A new publisher, entrypoint, route or closure file requires a separate review.
-REVIEWED_PUBLISHER_COMMIT = '8877e762e89ea0c23f13b4da7c9265c043492ddd'
+REVIEWED_PUBLISHER_COMMIT = '65eb8162e9adc844c22bbafe644de237a008adf3'
 PUBLISHER_PATH = 'scripts/hf_publish_lyte_enterprise.py'
 ENTRYPOINT_PATH = 'scripts/hf_publish_vertical_flagships_v4.py'
 WORKFLOW_PATH = '.github/workflows/hf-sync.yml'
 DYNAMIC_PUBLISHER_BLOB = '5d938ce3406ca6464c290e42bb31723017afa23c'
-DYNAMIC_ENTRYPOINT_BLOB = '431cf201e7e268f18ac3d4f0dace1c71ac49b6a8'
+DYNAMIC_ENTRYPOINT_BLOB = 'a880b18a9ffef789886ad1b395fbaedc562d4b81'
 # The workflow runs the entrypoint without SZL_FLAGSHIP_SCOPE, so its default
 # estate route executes in ONE process: the generated-flagship publisher, then
 # the Lyte publisher, then the combined vertical-services publisher. Bind that
 # whole route, plus the workflow job's own source, plan and completion gates.
 DYNAMIC_DEPENDENCY_BLOBS = {
-    WORKFLOW_PATH: '42f268c889fa235b1e8342152f12f7944971c432',
+    WORKFLOW_PATH: '51785d4363aaa7044c698fda64c80b7a7b0c27a9',
     'scripts/szl_release_guard.py': 'f6c7bc02df02076388be5fa0b6949d8929cc2ba2',
     'scripts/lyte_enterprise_live_contract.py': '494116f65b24ea5b8a516abde31668be2248cbf4',
     'scripts/hf_existing_space_guard.py': 'ebab5d507ba589bb64d01a45bf32a03c2b52cb45',
