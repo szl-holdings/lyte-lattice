@@ -4,7 +4,7 @@
 # Base: python:3.15-slim through mirror.gcr.io, pinned to a multi-arch OCI image-index
 # digest (3.15.2-slim-trixie; includes linux/amd64; index re-read from mirror.gcr.io on
 # 2026-11-06). Dependabot (docker, /) moves the tag and the digest together.
-FROM mirror.gcr.io/library/python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+FROM mirror.gcr.io/library/python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=7860
 RUN python -m pip install --no-cache-dir "https://github.com/szl-holdings/szl-substrate/archive/ad2e04374717ef79dbf7dbb91aea5a8480ed10c3.tar.gz"
