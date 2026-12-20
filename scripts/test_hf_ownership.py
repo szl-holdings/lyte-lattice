@@ -1106,13 +1106,13 @@ class DynamicOwnershipContract(OwnershipContract):
 class ReviewedSourceAdmission(unittest.TestCase):
     def test_reviewed_commit_and_whole_workflow_identity_are_explicit(self):
         self.assertEqual(owner.REVIEWED_PUBLISHER_COMMIT,
-                         '8877e762e89ea0c23f13b4da7c9265c043492ddd')
+                         '65eb8162e9adc844c22bbafe644de237a008adf3')
         self.assertEqual(owner.DYNAMIC_PUBLISHER_BLOB,
                          '5d938ce3406ca6464c290e42bb31723017afa23c')
         self.assertEqual(owner.DYNAMIC_ENTRYPOINT_BLOB,
-                         '431cf201e7e268f18ac3d4f0dace1c71ac49b6a8')
+                         'a880b18a9ffef789886ad1b395fbaedc562d4b81')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS[owner.WORKFLOW_PATH],
-                         '42f268c889fa235b1e8342152f12f7944971c432')
+                         '51785d4363aaa7044c698fda64c80b7a7b0c27a9')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS['scripts/hf_publish_vertical_flagships_v4_impl.py'],
                          'a0926abb76732250ed00ff27af949b43c5dcda15')
         self.assertEqual(len(owner.DYNAMIC_DEPENDENCY_BLOBS) + 2, 23)
@@ -1121,15 +1121,15 @@ class ReviewedSourceAdmission(unittest.TestCase):
     def test_run_46521033462_requires_the_reviewed_a11oy_workflow(self):
         """Bind the full workflow after review of the A11oy deploy job."""
         self.assertEqual(owner.REVIEWED_PUBLISHER_COMMIT,
-                         '8877e762e89ea0c23f13b4da7c9265c043492ddd')
+                         '65eb8162e9adc844c22bbafe644de237a008adf3')
         self.assertEqual(owner.DYNAMIC_PUBLISHER_BLOB,
                          '5d938ce3406ca6464c290e42bb31723017afa23c')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS[owner.WORKFLOW_PATH],
-                         '42f268c889fa235b1e8342152f12f7944971c432')
+                         '51785d4363aaa7044c698fda64c80b7a7b0c27a9')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS['scripts/hf_publish_vertical_flagships_v4_impl.py'],
                          'a0926abb76732250ed00ff27af949b43c5dcda15')
         self.assertEqual(owner.DYNAMIC_ENTRYPOINT_BLOB,
-                         '431cf201e7e268f18ac3d4f0dace1c71ac49b6a8')
+                         'a880b18a9ffef789886ad1b395fbaedc562d4b81')
         self.assertEqual(len(owner.DYNAMIC_DEPENDENCY_BLOBS) + 2, 23)
 
     def test_admission_document_matches_every_reviewed_source_identity(self):
