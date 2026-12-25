@@ -11,6 +11,11 @@ from pathlib import Path
 PORT = int(os.environ.get("PORT", "7860"))
 ROOT = Path(__file__).resolve().parent
 INDEX = ROOT / "index.html"
+ASSETS = {
+    "/szl-holo-v2.css": "text/css; charset=utf-8",
+    "/szl-responsive-v3.css": "text/css; charset=utf-8",
+    "/szl-holo-v2.js": "text/javascript; charset=utf-8",
+}
 
 ESTATE = {
     "bind": "BIND_AS_A11OY_PACKAGE",
@@ -74,11 +79,20 @@ class Handler(BaseHTTPRequestHandler):
         self.do_GET()
 
     def do_GET(self) -> None:
-        if self.path in ("/", "/index.html"):
+        path = self.path.split("?", 1)[0].rstrip("/") or "/"
+        if path in ("/", "/index.html"):
             html = INDEX.read_bytes() if INDEX.is_file() else b"LYTE lattice BIND hologram\n"
             self._send(200, html, "text/html; charset=utf-8")
             return
-        if self.path == "/healthz":
+        if path in ASSETS:
+            try:
+                body = (ROOT / path.removeprefix("/")).read_bytes()
+            except OSError:
+                self._send(503, b"static asset unavailable\n", "text/plain; charset=utf-8")
+                return
+            self._send(200, body, ASSETS[path])
+            return
+        if path == "/healthz":
             payload = {
                 "ok": True,
                 "bind": ESTATE["bind"],
