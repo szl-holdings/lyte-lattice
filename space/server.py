@@ -102,10 +102,10 @@ class Handler(BaseHTTPRequestHandler):
             }
             self._send(200, json.dumps(payload).encode(), "application/json")
             return
-        if self.path == "/api/estate":
+        if path == "/api/estate":
             self._send(200, json.dumps(ESTATE).encode(), "application/json")
             return
-        if self.path == "/api/cells":
+        if path == "/api/cells":
             self._send(200, json.dumps(CELLS).encode(), "application/json")
             return
         self._send(404, b'{"error":"not found"}\n', "application/json")

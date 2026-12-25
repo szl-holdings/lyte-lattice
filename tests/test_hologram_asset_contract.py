@@ -48,6 +48,7 @@ class HologramAssetContractTests(unittest.TestCase):
                 self.assertEqual(copied, expected)
                 probe = r'''
 from http.client import HTTPConnection
+import json
 from pathlib import Path
 import threading
 import server
@@ -55,6 +56,12 @@ import server
 root = Path.cwd()
 assert Path(server.__file__).parent == root
 assert not (root / "space").exists()
+expected_assets = {
+    "/szl-holo-v2.css": "text/css; charset=utf-8",
+    "/szl-responsive-v3.css": "text/css; charset=utf-8",
+    "/szl-holo-v2.js": "text/javascript; charset=utf-8",
+}
+assert server.ASSETS == expected_assets
 httpd = server.ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
 thread = threading.Thread(target=httpd.serve_forever)
 thread.start()
@@ -66,20 +73,27 @@ def request(method, path):
     connection.close()
     return result
 try:
-    for name, mime in (
-        ("szl-holo-v2.css", "text/css; charset=utf-8"),
-        ("szl-responsive-v3.css", "text/css; charset=utf-8"),
-        ("szl-holo-v2.js", "text/javascript; charset=utf-8"),
-    ):
-        path = "/" + name
+    for path, mime in expected_assets.items():
+        name = path[1:]
         status, actual_mime, body = request("GET", path)
         assert (status, actual_mime) == (200, mime), (path, status, actual_mime)
         assert body == (root / name).read_bytes(), path
         assert request("HEAD", path) == (200, mime, b""), path
+    for path in ("/szl-holo-v2.css?v=1", "/szl-holo-v2.js/"):
+        status, actual_mime, body = request("GET", path)
+        assert (status, actual_mime) == (200, "text/css; charset=utf-8" if path.endswith("?v=1") else "text/javascript; charset=utf-8"), path
+        assert body == (root / path.split("?", 1)[0].rstrip("/").removeprefix("/")).read_bytes(), path
+    for path in ("/api/estate?v=1", "/api/cells/"):
+        status, actual_mime, body = request("GET", path)
+        assert (status, actual_mime) == (200, "application/json"), path
+        expected = server.ESTATE if path.startswith("/api/estate") else server.CELLS
+        assert json.loads(body) == expected, path
     for path in ("/../server.py", "/%2e%2e/server.py", "/szl-holo-v2.js/extra"):
-        assert request("GET", path)[0] == 404, path
+        for method in ("GET", "HEAD"):
+            assert request(method, path)[0] == 404, (method, path)
     (root / "szl-responsive-v3.css").unlink()
-    assert request("GET", "/szl-responsive-v3.css")[0] == 503
+    for method in ("GET", "HEAD"):
+        assert request(method, "/szl-responsive-v3.css")[0] == 503, method
 finally:
     httpd.shutdown()
     httpd.server_close()
