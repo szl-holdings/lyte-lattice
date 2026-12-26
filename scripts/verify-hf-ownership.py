@@ -37,20 +37,33 @@ SOURCE_REQUIRED_CHECKS = (
 # job and stay outside its derived execution closure.
 # The other 21 blobs, including the publisher, entrypoint, 17 source gates and
 # both pinned controllers, are unchanged; the closure remains 23 files.
+# LAP 121 re-anchors the review at a11oy e618056e (62 commits since LAP 120).
+# Three registered blobs moved and one NEW executed file joins the closure:
+#   * hf_publish_lyte_enterprise.py adds a pre-publish durable-persistence gate
+#     (require_durable_persistence before publish-files; PersistenceUnavailable
+#     maps to receipt state FAILED). This TIGHTENS publication - it can now
+#     refuse, never widen - and it passes for the measured lyte Space
+#     (postgresql / DEPLOYMENT_MANAGED / READY / MEASURED).
+#   * hf_sync.yml relocates REPORT_PATH, bumps the reusable deploy workflow pin
+#     816b8326 -> 12fd7665, and extends smoke paths.
+#   * hf_publish_vertical_flagships_v4_impl.py loads scripts/hf_sentra_khipu_runtime.py
+#     through spec_from_file_location, refuses generic per-file uploads of Sentra
+#     runtime paths, and renders Sentra with the augmented app/docker/requirements.
+#     That module is a NEW executed closure file and is admitted below.
 # Admission scope and reviewed identities: docs/lyte-publisher-admission.md.
 # A new publisher, entrypoint, route or closure file requires a separate review.
-REVIEWED_PUBLISHER_COMMIT = '65eb8162e9adc844c22bbafe644de237a008adf3'
+REVIEWED_PUBLISHER_COMMIT = 'e618056eed98899d0a681a34f53db2b808446f25'
 PUBLISHER_PATH = 'scripts/hf_publish_lyte_enterprise.py'
 ENTRYPOINT_PATH = 'scripts/hf_publish_vertical_flagships_v4.py'
 WORKFLOW_PATH = '.github/workflows/hf-sync.yml'
-DYNAMIC_PUBLISHER_BLOB = '5d938ce3406ca6464c290e42bb31723017afa23c'
+DYNAMIC_PUBLISHER_BLOB = '4cd4fb98f32526881147574a97be93499c945b3a'
 DYNAMIC_ENTRYPOINT_BLOB = 'a880b18a9ffef789886ad1b395fbaedc562d4b81'
 # The workflow runs the entrypoint without SZL_FLAGSHIP_SCOPE, so its default
 # estate route executes in ONE process: the generated-flagship publisher, then
 # the Lyte publisher, then the combined vertical-services publisher. Bind that
 # whole route, plus the workflow job's own source, plan and completion gates.
 DYNAMIC_DEPENDENCY_BLOBS = {
-    WORKFLOW_PATH: '51785d4363aaa7044c698fda64c80b7a7b0c27a9',
+    WORKFLOW_PATH: 'e8b69e8fd5ca4de4d73c46db207bb1f079dcfe4a',
     'scripts/szl_release_guard.py': 'f6c7bc02df02076388be5fa0b6949d8929cc2ba2',
     'scripts/lyte_enterprise_live_contract.py': '494116f65b24ea5b8a516abde31668be2248cbf4',
     'scripts/hf_existing_space_guard.py': 'ebab5d507ba589bb64d01a45bf32a03c2b52cb45',
@@ -58,7 +71,9 @@ DYNAMIC_DEPENDENCY_BLOBS = {
     'scripts/estate_repair_dispatch.py': '0ba5f87268c43b60cb85fd0bcc519b6be7b94633',
     'scripts/estate_child_completion.py': '202a41f5557fa5c9a121729e8e7b07fb271917e2',
     # Generated-flagship route (Terra, Sentra, Counsel, Finance shells).
-    'scripts/hf_publish_vertical_flagships_v4_impl.py': 'a0926abb76732250ed00ff27af949b43c5dcda15',
+    # LAP 121: the Sentra Khipu runtime is a NEW executed closure file.
+    'scripts/hf_sentra_khipu_runtime.py': 'f8598334c108360c5cdc0ec055d912da2763d640',
+    'scripts/hf_publish_vertical_flagships_v4_impl.py': 'a74a106f4ff2538bdd0c1c1929bcd7ba3d9c95fa',
     'scripts/_hf_publish_vertical_flagships_v4_impl_base.py': '419931621a3d7de4da233840762761c4207007f5',
     'scripts/hf_finance_read_proxy.py': '56ec9cd7df6eef37e59395ce35e010637487211c',
     'scripts/hf_flagship_runtime_contract.py': 'd9394a81a7407ca36e55ed1b068fbf11f3b2acc8',
