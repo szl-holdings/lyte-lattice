@@ -60,3 +60,5 @@ jobs:
         run: python -I tests/test_command_centre_boundary.py
       - name: N21 sandbox matches Python and refuses unbounded integers quickly
         run: python -I tests/test_n21_sandbox.py
+      - name: Serve exact hologram assets in both Docker payload layouts
+        run: python -I tests/test_hologram_asset_contract.py

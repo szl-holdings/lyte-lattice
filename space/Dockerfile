@@ -7,6 +7,6 @@ FROM mirror.gcr.io/library/python:3.15-slim@sha256:08a4c22c92b79ec821a7ad4976848
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=7860
 COPY server.py ./server.py
-COPY index.html ./index.html
+COPY index.html szl-holo-v2.css szl-responsive-v3.css szl-holo-v2.js ./
 EXPOSE 7860
 CMD ["python", "-u", "server.py"]
