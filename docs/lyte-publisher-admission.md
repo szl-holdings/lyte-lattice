@@ -1,5 +1,85 @@
 # Canonical Lyte publisher source admission
 
+## LAP 121 re-admission at `e618056eed98899d0a681a34f53db2b808446f25` (2026-12-25) - PENDING HUMAN REVIEW
+
+A11oy main advanced 62 commits past the LAP 120 anchor `65eb8162`. GitHub reports a
+**valid verified signature** for `e618056eed98899d0a681a34f53db2b808446f25` (`verification.reason: valid`).
+Twenty of the 23 blobs admitted at LAP 120 are byte-identical; three moved and **one new
+executed file joins the closure**, taking it to 24.
+
+| Admitted path | Blob at `e618056e` |
+|---|---|
+| `.github/workflows/hf-sync.yml` | `e8b69e8fd5ca4de4d73c46db207bb1f079dcfe4a` |
+| `scripts/_hf_publish_vertical_flagships_v4_impl_base.py` | `419931621a3d7de4da233840762761c4207007f5` |
+| `scripts/estate_child_completion.py` | `202a41f5557fa5c9a121729e8e7b07fb271917e2` |
+| `scripts/estate_repair_dispatch.py` | `0ba5f87268c43b60cb85fd0bcc519b6be7b94633` |
+| `scripts/hf_exact_main_ownership.py` | `6e95133ac74f0d05d5372ed68022a691ceaa15c2` |
+| `scripts/hf_existing_space_guard.py` | `ebab5d507ba589bb64d01a45bf32a03c2b52cb45` |
+| `scripts/hf_finance_functional_gate.py` | `7d1d1bb9a7d44add13e7f06d8ed5904d8fddb21b` |
+| `scripts/hf_finance_projection_manifest.py` | `4d00c2d0b1005c4f23f37c810754bdeb7eff4453` |
+| `scripts/hf_finance_read_proxy.py` | `56ec9cd7df6eef37e59395ce35e010637487211c` |
+| `scripts/hf_finance_research_workspace.py` | `18ba3c0a1feb776e7f12f46c5b69b6069b597180` |
+| `scripts/hf_finance_signed_workspace.py` | `febc20a7dc1391d35397bb81e38222135eb3d100` |
+| `scripts/hf_finance_workspace.py` | `6bf54deb552bdf94578cef45f84ead8a2318c3aa` |
+| `scripts/hf_flagship_runtime_contract.py` | `d9394a81a7407ca36e55ed1b068fbf11f3b2acc8` |
+| `scripts/hf_publish_lyte_enterprise.py` | `4cd4fb98f32526881147574a97be93499c945b3a` |
+| `scripts/hf_publish_vertical_flagships_v4.py` | `a880b18a9ffef789886ad1b395fbaedc562d4b81` |
+| `scripts/hf_publish_vertical_flagships_v4_impl.py` | `a74a106f4ff2538bdd0c1c1929bcd7ba3d9c95fa` |
+| `scripts/hf_publish_vertical_services.py` | `3f51f74299235e99d3a1fce3b1eae3163014beba` |
+| `scripts/hf_publish_vertical_services_frontier_v3.py` | `69b19505d307f22faeee49a98d11c97a58abd603` |
+| `scripts/hf_publish_vertical_services_intelligence_v4.py` | `1b70e6fdb96f71613a1fb49cbb71c274d3c68f31` |
+| `scripts/hf_sentra_khipu_runtime.py` | `f8598334c108360c5cdc0ec055d912da2763d640` |
+| `scripts/hf_sentra_upstream.py` | `11e799ca6c8feb270888209188088a7f86c44fe3` |
+| `scripts/hf_vertical_native_presentation.py` | `a4a1b1dc0598b08438770e8771709521b28cddbb` |
+| `scripts/lyte_enterprise_live_contract.py` | `494116f65b24ea5b8a516abde31668be2248cbf4` |
+| `scripts/szl_release_guard.py` | `f6c7bc02df02076388be5fa0b6949d8929cc2ba2` |
+
+### What changed, and why each change is admission-relevant
+
+**1. `hf_publish_lyte_enterprise.py` - pre-publish durable-persistence gate (TIGHTENS publication).**
+Adds `PersistenceUnavailable`, `read_persistence_build()` and `require_durable_persistence()`,
+and calls it inside `phase("recheck-source", prepublish)` **before** `publish-files`. The gate
+requires `/api/build-info` to report schema `szl.lyte-build/v2`, service
+`lyte-signal-lattice`, a matching `source_repository`, persistence `state: READY`,
+`truth_label: MEASURED`, `schema.ready: true`, `tenant_workspace_scoped: true`, and
+`(backend, durability)` in `{(postgresql, DEPLOYMENT_MANAGED), (sqlite, DURABLE_VOLUME)}`.
+`PersistenceUnavailable` is added to the cause-mapping tuple, so the receipt records `FAILED`.
+This can only make publication **refuse**; it cannot widen what is published or restarted. It
+passes for the currently measured lyte Space (`postgresql` / `DEPLOYMENT_MANAGED` / `READY`).
+
+**2. `.github/workflows/hf-sync.yml` - deploy-surface changes.**
+`REPORT_PATH` moves to `tools/readiness-harness/reports/canonical-a11oy-relock-v4.json`; the
+reusable deploy workflow pin moves `816b8326` -> `12fd7665`; `smoke-paths` gains
+`/assets/landing-honest-bind.js`. The reusable-workflow bump is a new upstream identity for the
+deploy path and is recorded here for that reason; publication scope, permissions and the
+publisher command are unchanged.
+
+**3. `hf_publish_vertical_flagships_v4_impl.py` + NEW `hf_sentra_khipu_runtime.py` - Sentra runtime.**
+The implementation now loads `scripts/hf_sentra_khipu_runtime.py` through
+`spec_from_file_location` (the same sibling pattern already reviewed for the finance and
+native-presentation modules), refuses generic per-file uploads of Sentra runtime paths
+(`RUNTIME_PATHS`), and renders Sentra from the augmented app/Dockerfile/requirements so
+`/khipu/*` and `/metrics` survive the render. That new module is an executed closure file, so
+it is admitted by blob above; the static derivation picks it up from the literal path, and
+`git rev-parse e618056eed98899d0a681a34f53db2b808446f25:scripts/hf_sentra_khipu_runtime.py` resolves to
+`f8598334c108360c5cdc0ec055d912da2763d640`.
+
+### Verification performed
+
+- Every row above re-resolved from the commit tree (`git/trees/e618056e?recursive=1`), not from a checkout.
+- The static closure derivation was re-run against a clean worktree at
+  `e618056eed98899d0a681a34f53db2b808446f25`: derived 23 non-workflow sources == admitted 23, with no
+  derived-but-unadmitted and no admitted-but-underived path.
+- Entrypoint blob, scope variable, admitted scopes and the 17 source gates are otherwise
+  unchanged; `SZL_FLAGSHIP_SCOPE` semantics (`estate` default, `lyte` subset) are untouched.
+
+### Limits unchanged from LAP 120
+
+Exact blob binding means any change to any of these 24 files turns this verifier red until it is
+reviewed again. Data inputs remain disclosed, not bound. Out of scope: external controller
+bytes, `vertical-services`/`lyte-services` sources, third-party actions, and the
+`huggingface_hub` package.
+
 ## Proposed LAP 120 re-admission at `65eb8162e9adc844c22bbafe644de237a008adf3` (2026-12-14) - PENDING HUMAN REVIEW
 
 Draft only. A11oy main advanced past the LAP 119 anchor `8877e762` and two of

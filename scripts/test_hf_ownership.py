@@ -208,6 +208,7 @@ EXPECTED_DEPENDENCIES = (
     'scripts/hf_finance_projection_manifest.py',
     'scripts/hf_vertical_native_presentation.py',
     'scripts/hf_sentra_upstream.py',
+    'scripts/hf_sentra_khipu_runtime.py',
     'scripts/hf_publish_vertical_services_intelligence_v4.py',
     'scripts/hf_publish_vertical_services_frontier_v3.py',
     'scripts/hf_publish_vertical_services.py',
@@ -238,7 +239,8 @@ def synthetic_sources():
                   for name in ('hf_finance_read_proxy.py', 'hf_flagship_runtime_contract.py',
                                'hf_finance_workspace.py', 'hf_finance_functional_gate.py',
                                'hf_finance_projection_manifest.py',
-                               'hf_vertical_native_presentation.py', 'hf_sentra_upstream.py')))
+                               'hf_vertical_native_presentation.py', 'hf_sentra_upstream.py',
+                               'hf_sentra_khipu_runtime.py')))
     sources['scripts/_hf_publish_vertical_flagships_v4_impl_base.py'] = (
         'from pathlib import Path\nfrom huggingface_hub import HfApi\n'
         'ROOT = Path(__file__).resolve().parents[1]\n'
@@ -1106,31 +1108,31 @@ class DynamicOwnershipContract(OwnershipContract):
 class ReviewedSourceAdmission(unittest.TestCase):
     def test_reviewed_commit_and_whole_workflow_identity_are_explicit(self):
         self.assertEqual(owner.REVIEWED_PUBLISHER_COMMIT,
-                         '65eb8162e9adc844c22bbafe644de237a008adf3')
+                         'e618056eed98899d0a681a34f53db2b808446f25')
         self.assertEqual(owner.DYNAMIC_PUBLISHER_BLOB,
-                         '5d938ce3406ca6464c290e42bb31723017afa23c')
+                         '4cd4fb98f32526881147574a97be93499c945b3a')
         self.assertEqual(owner.DYNAMIC_ENTRYPOINT_BLOB,
                          'a880b18a9ffef789886ad1b395fbaedc562d4b81')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS[owner.WORKFLOW_PATH],
-                         '51785d4363aaa7044c698fda64c80b7a7b0c27a9')
+                         'e8b69e8fd5ca4de4d73c46db207bb1f079dcfe4a')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS['scripts/hf_publish_vertical_flagships_v4_impl.py'],
-                         'a0926abb76732250ed00ff27af949b43c5dcda15')
-        self.assertEqual(len(owner.DYNAMIC_DEPENDENCY_BLOBS) + 2, 23)
+                         'a74a106f4ff2538bdd0c1c1929bcd7ba3d9c95fa')
+        self.assertEqual(len(owner.DYNAMIC_DEPENDENCY_BLOBS) + 2, 24)
         self.assertEqual(owner.SOURCE_REQUIRED_CHECKS, REQUIRED_CHECKS)
 
     def test_run_46521033462_requires_the_reviewed_a11oy_workflow(self):
         """Bind the full workflow after review of the A11oy deploy job."""
         self.assertEqual(owner.REVIEWED_PUBLISHER_COMMIT,
-                         '65eb8162e9adc844c22bbafe644de237a008adf3')
+                         'e618056eed98899d0a681a34f53db2b808446f25')
         self.assertEqual(owner.DYNAMIC_PUBLISHER_BLOB,
-                         '5d938ce3406ca6464c290e42bb31723017afa23c')
+                         '4cd4fb98f32526881147574a97be93499c945b3a')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS[owner.WORKFLOW_PATH],
-                         '51785d4363aaa7044c698fda64c80b7a7b0c27a9')
+                         'e8b69e8fd5ca4de4d73c46db207bb1f079dcfe4a')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS['scripts/hf_publish_vertical_flagships_v4_impl.py'],
-                         'a0926abb76732250ed00ff27af949b43c5dcda15')
+                         'a74a106f4ff2538bdd0c1c1929bcd7ba3d9c95fa')
         self.assertEqual(owner.DYNAMIC_ENTRYPOINT_BLOB,
                          'a880b18a9ffef789886ad1b395fbaedc562d4b81')
-        self.assertEqual(len(owner.DYNAMIC_DEPENDENCY_BLOBS) + 2, 23)
+        self.assertEqual(len(owner.DYNAMIC_DEPENDENCY_BLOBS) + 2, 24)
 
     def test_admission_document_matches_every_reviewed_source_identity(self):
         document = (Path(__file__).resolve().parents[1] /
