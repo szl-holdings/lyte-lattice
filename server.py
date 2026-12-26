@@ -13,6 +13,11 @@ from szl_space_brain import anatomy, substrate_status
 PORT = int(os.environ.get("PORT", "7860"))
 ROOT = Path(__file__).resolve().parent
 INDEX = ROOT / "index.html"
+ASSETS = {
+    "/szl-holo-v2.css": "text/css; charset=utf-8",
+    "/szl-responsive-v3.css": "text/css; charset=utf-8",
+    "/szl-holo-v2.js": "text/javascript; charset=utf-8",
+}
 
 ESTATE = {
     "bind": "BIND_AS_A11OY_PACKAGE",
@@ -80,6 +85,14 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/", "/index.html"):
             html = INDEX.read_bytes() if INDEX.is_file() else b"LYTE lattice BIND hologram\n"
             self._send(200, html, "text/html; charset=utf-8")
+            return
+        if path in ASSETS:
+            try:
+                body = (ROOT / path.removeprefix("/")).read_bytes()
+            except OSError:
+                self._send(503, b"static asset unavailable\n", "text/plain; charset=utf-8")
+                return
+            self._send(200, body, ASSETS[path])
             return
         if path == "/healthz":
             brain = substrate_status()
