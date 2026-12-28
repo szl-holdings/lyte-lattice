@@ -26,15 +26,12 @@ SOURCE_REQUIRED_CHECKS = (
     'responsive-overflow', 'bundle-budget', 'container-build', 'container-smoke',
     'source-binding',
 )
-# Reviewed immutable szl-holdings/a11oy blobs. The complete 24-file default
-# estate closure was reviewed at REVIEWED_PUBLISHER_COMMIT against e618056e.
-# Five blobs changed: Lyte's literal 4.0.2 runtime-version admission, Finance's
-# fixed product origin, bounded Sentra retry hints, and workflow changes outside
-# the byte-identical flagship job. The other 19 blobs and the statically derived
-# execution/data reference graph are unchanged. No publisher code was executed.
+# Compared all 24 publisher paths at REVIEWED_PUBLISHER_COMMIT with 251b8902.
+# Only the emitted Finance proxy changed (A11oy #4807, bounded 429 cooldown).
+# The workflow, Lyte publisher, entrypoint and other 20 sources are unchanged.
 # Sources, effect boundaries, complete identities and limits are recorded in
 # docs/lyte-publisher-admission.md. New bytes or closure paths require review.
-REVIEWED_PUBLISHER_COMMIT = '251b8902f9a1b5325698ce4e5017d083f147b0d9'
+REVIEWED_PUBLISHER_COMMIT = '00684853aee14f1b7b1d8177178d64c65e2df38e'
 PUBLISHER_PATH = 'scripts/hf_publish_lyte_enterprise.py'
 ENTRYPOINT_PATH = 'scripts/hf_publish_vertical_flagships_v4.py'
 WORKFLOW_PATH = '.github/workflows/hf-sync.yml'
@@ -57,7 +54,7 @@ DYNAMIC_DEPENDENCY_BLOBS = {
     'scripts/hf_sentra_khipu_runtime.py': 'f8598334c108360c5cdc0ec055d912da2763d640',
     'scripts/hf_publish_vertical_flagships_v4_impl.py': '6fe5cd9e3616dedf949a24b03a87f6ab6434d5f3',
     'scripts/_hf_publish_vertical_flagships_v4_impl_base.py': '419931621a3d7de4da233840762761c4207007f5',
-    'scripts/hf_finance_read_proxy.py': '78168275981e8f67fd9bd3e9464ab3f803e3ee86',
+    'scripts/hf_finance_read_proxy.py': '49aa5eda4147149fe278171ad0ab6fbe0e813c87',
     'scripts/hf_flagship_runtime_contract.py': 'd9394a81a7407ca36e55ed1b068fbf11f3b2acc8',
     'scripts/hf_finance_workspace.py': '6bf54deb552bdf94578cef45f84ead8a2318c3aa',
     'scripts/hf_finance_research_workspace.py': '18ba3c0a1feb776e7f12f46c5b69b6069b597180',
