@@ -1,5 +1,166 @@
 # Canonical Lyte publisher source admission
 
+## Reviewed-source candidate at `251b8902f9a1b5325698ce4e5017d083f147b0d9` (2026-12-28)
+
+The ownership job [161453228811 in run 52210557068](https://github.com/szl-holdings/lyte-lattice/actions/runs/52210557068/job/161453228811)
+on presentation main `515ee4b4d8bc841e1cc29c42183a36e672217636` failed at
+`publisher_closure`, before backend evidence lookup, because the publisher no
+longer matched its reviewed blob. That refusal was correct.
+
+This candidate re-anchors source review from A11oy
+`e618056eed98899d0a681a34f53db2b808446f25` to
+`251b8902f9a1b5325698ce4e5017d083f147b0d9`. GitHub reports the new commit's
+signature as verified with reason `valid`. All 24 old pins were independently
+resolved from the old Git tree and matched the existing registry. The new
+identities below were resolved from the new tree and checked against exact
+source bytes. Five files changed; 19, including the entrypoint, are identical.
+This is a source review candidate for human review, not runtime acceptance.
+
+### Complete changed-source inventory
+
+| Path | Old Git blob | New Git blob |
+| --- | --- | --- |
+| `.github/workflows/hf-sync.yml` | `e8b69e8fd5ca4de4d73c46db207bb1f079dcfe4a` | `9d19075125803361c6d6075963aceac52de71e08` |
+| `scripts/hf_finance_read_proxy.py` | `56ec9cd7df6eef37e59395ce35e010637487211c` | `78168275981e8f67fd9bd3e9464ab3f803e3ee86` |
+| `scripts/hf_publish_lyte_enterprise.py` | `4cd4fb98f32526881147574a97be93499c945b3a` | `d789bf63ac8a80529069941b6fd1d66dbe460fa4` |
+| `scripts/hf_publish_vertical_flagships_v4_impl.py` | `a74a106f4ff2538bdd0c1c1929bcd7ba3d9c95fa` | `6fe5cd9e3616dedf949a24b03a87f6ab6434d5f3` |
+| `scripts/hf_sentra_upstream.py` | `11e799ca6c8feb270888209188088a7f86c44fe3` | `30c2987acada1c0b70bf252a13506dfd873ef67b` |
+
+### Execution and effect review
+
+- **Lyte publisher.** `EXPECTED_VERSION` changes from `4.0.1` to `4.0.2`.
+  The new `require_runtime_version()` parses the admitted backend checkout's
+  `lyte/__init__.py` as AST, without importing or executing it. It refuses a
+  symlinked module or parent, missing/non-file input, or size over 4096 bytes;
+  after an optional docstring it accepts exactly one literal assignment of
+  `__version__` to the reviewed version. It runs after detached-HEAD equality
+  and before controller preflight and publication. This changes which version
+  is admitted; it does not turn the backend version file into publisher code.
+  Signed current-tip admission, all 17 source checks, native workflow/job
+  qualification, current producer/publisher rechecks, durable-persistence gate,
+  operation journal, existing Space target and controller byte pin are unchanged.
+- **Finance overlay and proxy.** The overview probe and the projection's fixed
+  origin move from `https://szlholdings-a11oy.hf.space` to
+  `https://a-11-oy.com`, the documented product origin. This changes the network
+  recipient, including the existing bounded caller-supplied POST bodies for
+  portfolio analysis, receipt verification and research audit; it is not merely
+  a GET-only change. Route/method/query allowlists, the 160000-byte request cap,
+  response bounds and contract/identity validation are unchanged. The client
+  forwards no caller authentication/cookies or provider credentials, disables
+  environment proxies and redirects, and refuses incompatible responses.
+  Existing `SAMPLE`, `MODELED`, `REPORTED`, unsigned receipt and no-authorization
+  distinctions remain intact. No trading or connector authority is added.
+- **Sentra observation and emitted responses.** The request-budget helper parses
+  only a bounded exhausted Hub quota window (`r=0`, at most nine decimal digits,
+  header length at most 128), clamps its delay to the existing 300-second cap,
+  and combines it with the existing retry delay only on HTTP 429. The overlay
+  emits a rounded `Retry-After` hint only for unavailable Sentra observations
+  with upstream HTTP 429 and a positive bounded delay. The result remains HTTP
+  503 when unavailable; a delay never identifies the issuer, verifies a receipt,
+  changes accepted states, extends cached evidence lifetime or grants authority.
+  These edits are emitted runtime strings inside already-bound publisher files;
+  they are covered by those blobs and are not classified as unbound data.
+- **Workflow.** The entire `publish-vertical-flagships` job and workflow-level
+  environment/permissions are byte-identical. The top-level concurrency group
+  separates unsuccessful `workflow_run` completions from active publications;
+  cancellation remains disabled. Canonical A11oy preflight retries a timed-out
+  build-identity GET once, discards partial responses, bounds bytes, rejects
+  duplicate JSON keys and requires a full lowercase revision. Other jobs add
+  metadata-read credential references, retain pin-refresh evidence after
+  failure unless cancelled, tee fresh-pin results, and pass those results to
+  failure classification. Those helpers execute in separate jobs outside this
+  default-estate process closure. The whole workflow is still bound exactly;
+  this review neither exercises nor authorizes those operations.
+
+### Complete admitted closure
+
+| Admitted path | Git blob at the reviewed candidate |
+| --- | --- |
+| `.github/workflows/hf-sync.yml` | `9d19075125803361c6d6075963aceac52de71e08` |
+| `scripts/_hf_publish_vertical_flagships_v4_impl_base.py` | `419931621a3d7de4da233840762761c4207007f5` |
+| `scripts/estate_child_completion.py` | `202a41f5557fa5c9a121729e8e7b07fb271917e2` |
+| `scripts/estate_repair_dispatch.py` | `0ba5f87268c43b60cb85fd0bcc519b6be7b94633` |
+| `scripts/hf_exact_main_ownership.py` | `6e95133ac74f0d05d5372ed68022a691ceaa15c2` |
+| `scripts/hf_existing_space_guard.py` | `ebab5d507ba589bb64d01a45bf32a03c2b52cb45` |
+| `scripts/hf_finance_functional_gate.py` | `7d1d1bb9a7d44add13e7f06d8ed5904d8fddb21b` |
+| `scripts/hf_finance_projection_manifest.py` | `4d00c2d0b1005c4f23f37c810754bdeb7eff4453` |
+| `scripts/hf_finance_read_proxy.py` | `78168275981e8f67fd9bd3e9464ab3f803e3ee86` |
+| `scripts/hf_finance_research_workspace.py` | `18ba3c0a1feb776e7f12f46c5b69b6069b597180` |
+| `scripts/hf_finance_signed_workspace.py` | `febc20a7dc1391d35397bb81e38222135eb3d100` |
+| `scripts/hf_finance_workspace.py` | `6bf54deb552bdf94578cef45f84ead8a2318c3aa` |
+| `scripts/hf_flagship_runtime_contract.py` | `d9394a81a7407ca36e55ed1b068fbf11f3b2acc8` |
+| `scripts/hf_publish_lyte_enterprise.py` | `d789bf63ac8a80529069941b6fd1d66dbe460fa4` |
+| `scripts/hf_publish_vertical_flagships_v4.py` | `a880b18a9ffef789886ad1b395fbaedc562d4b81` |
+| `scripts/hf_publish_vertical_flagships_v4_impl.py` | `6fe5cd9e3616dedf949a24b03a87f6ab6434d5f3` |
+| `scripts/hf_publish_vertical_services.py` | `3f51f74299235e99d3a1fce3b1eae3163014beba` |
+| `scripts/hf_publish_vertical_services_frontier_v3.py` | `69b19505d307f22faeee49a98d11c97a58abd603` |
+| `scripts/hf_publish_vertical_services_intelligence_v4.py` | `1b70e6fdb96f71613a1fb49cbb71c274d3c68f31` |
+| `scripts/hf_sentra_khipu_runtime.py` | `f8598334c108360c5cdc0ec055d912da2763d640` |
+| `scripts/hf_sentra_upstream.py` | `30c2987acada1c0b70bf252a13506dfd873ef67b` |
+| `scripts/hf_vertical_native_presentation.py` | `a4a1b1dc0598b08438770e8771709521b28cddbb` |
+| `scripts/lyte_enterprise_live_contract.py` | `494116f65b24ea5b8a516abde31668be2248cbf4` |
+| `scripts/szl_release_guard.py` | `f6c7bc02df02076388be5fa0b6949d8929cc2ba2` |
+
+The unchanged workflow roots are `scripts/estate_child_completion.py`,
+`scripts/estate_repair_dispatch.py`, `scripts/hf_exact_main_ownership.py`, and
+`scripts/hf_publish_vertical_flagships_v4.py`. Static AST derivation from these
+roots yields exactly the 23 registered Python sources, with zero missing or
+extra paths; the full workflow is the 24th bound file. Default scope is
+`estate`; workflow scope is `estate`; admitted scopes remain `estate` and
+`lyte`. The default route still runs generated flagships, Lyte and combined
+vertical-services in one process. No publisher or emitted runtime was imported,
+executed, tested or sent a request during this source review.
+
+The complete per-file code/data reference graph is identical at both commits.
+The derived unbound data references remain:
+
+- `deployments/vertical-forge/terra/build-receipt.json`
+- `deployments/vertical-forge/terra/fleet-receipt.json`
+- `deployments/vertical-forge/terra/index.html`
+- `deployments/vertical-forge/terra/source-lock.json`
+- `hf-vertical-flagships-receipt.json`
+- `scripts/hf_vertical_native.css`
+- `verticals/puriq-markets/runtime/components/finance_v2/source.json`
+- `verticals/puriq-markets/runtime/components/puriq_verity/source.json`
+
+Descriptor-based canonical design/icon data under `console/assets/szl/` remain
+an additional disclosed data read, as in the previous review. Data is not
+promoted to execution authority or newly blob-bound. The external backend
+version file is parsed as data from the qualified producer checkout.
+
+The unchanged external controllers remain outside the repository closure:
+Lyte uses `.github@163a61fd9759e5ecc3c2daf13e528f7b281ff81d`, controller blob
+`3fa968416a3623d66b5b5b64abf8b830cc854e1c`; combined vertical-services uses
+`.github@c889276e51e7d954c4bba8b216f86fc7577721fa`, controller blob
+`9d5b90b8bbf04e6d46ef0f971fc65604e1323b1b`. Both publisher sources enforce
+their pins before controller execution. Producer sources, third-party actions,
+and the provider SDK remain the previously disclosed external dependencies.
+
+### Validation and retained limits
+
+The cloud review uses the hash-pinned PyYAML requirement and the existing
+`python -I scripts/test_hf_ownership.py` and
+`python -I scripts/test_hf_failure_evidence.py` suites. It also validates both
+real source snapshots with static closure derivation, rejects the new source
+under the old registry, and mutates or omits each of the 24 real-source files
+under the candidate registry to confirm exact binding. These are verifier tests,
+not publisher execution. Hosted ownership validation independently reads actual
+backend evidence and rechecks its tip before an admitted receipt.
+
+At review time backend main was signed commit
+`d8de002a03c04415f4cea6e3fcb925e3a61e8455`; all 17 required GitHub Actions
+source check names passed on that exact head. This observation is not a frozen
+backend pin and cannot substitute for the verifier's fresh evidence reads.
+
+The presentation caller, backend admission functions, static derivation,
+data/authority schemas and failure-receipt behavior are unchanged. The caller
+still has read-only contents permission, no provider secrets and no writer.
+Sibling create-on-absence, non-atomic uploads, external controller scope and
+availability limits disclosed below remain. The retired `SZLHOLDINGS/lyte-lattice`
+Space stays retired. A passing source-authority receipt does not establish
+runtime readiness, provider publication, clinical authorization or production
+acceptance. No merge, deploy or upstream-source change is part of this candidate.
+
 ## LAP 121 re-admission at `e618056eed98899d0a681a34f53db2b808446f25` (2026-12-25) - PENDING HUMAN REVIEW
 
 A11oy main advanced 62 commits past the LAP 120 anchor `65eb8162`. GitHub reports a
