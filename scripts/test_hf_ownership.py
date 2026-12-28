@@ -1108,7 +1108,7 @@ class DynamicOwnershipContract(OwnershipContract):
 class ReviewedSourceAdmission(unittest.TestCase):
     def test_reviewed_commit_and_whole_workflow_identity_are_explicit(self):
         self.assertEqual(owner.REVIEWED_PUBLISHER_COMMIT,
-                         '251b8902f9a1b5325698ce4e5017d083f147b0d9')
+                         '00684853aee14f1b7b1d8177178d64c65e2df38e')
         self.assertEqual(owner.DYNAMIC_PUBLISHER_BLOB,
                          'd789bf63ac8a80529069941b6fd1d66dbe460fa4')
         self.assertEqual(owner.DYNAMIC_ENTRYPOINT_BLOB,
@@ -1118,7 +1118,7 @@ class ReviewedSourceAdmission(unittest.TestCase):
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS['scripts/hf_publish_vertical_flagships_v4_impl.py'],
                          '6fe5cd9e3616dedf949a24b03a87f6ab6434d5f3')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS['scripts/hf_finance_read_proxy.py'],
-                         '78168275981e8f67fd9bd3e9464ab3f803e3ee86')
+                         '49aa5eda4147149fe278171ad0ab6fbe0e813c87')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS['scripts/hf_sentra_upstream.py'],
                          '30c2987acada1c0b70bf252a13506dfd873ef67b')
         self.assertEqual(len(owner.DYNAMIC_DEPENDENCY_BLOBS) + 2, 24)
@@ -1127,7 +1127,7 @@ class ReviewedSourceAdmission(unittest.TestCase):
     def test_run_46521033462_requires_the_reviewed_a11oy_workflow(self):
         """Bind the full workflow after review of the A11oy deploy job."""
         self.assertEqual(owner.REVIEWED_PUBLISHER_COMMIT,
-                         '251b8902f9a1b5325698ce4e5017d083f147b0d9')
+                         '00684853aee14f1b7b1d8177178d64c65e2df38e')
         self.assertEqual(owner.DYNAMIC_PUBLISHER_BLOB,
                          'd789bf63ac8a80529069941b6fd1d66dbe460fa4')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS[owner.WORKFLOW_PATH],
@@ -1141,13 +1141,14 @@ class ReviewedSourceAdmission(unittest.TestCase):
     def test_admission_document_matches_every_reviewed_source_identity(self):
         document = (Path(__file__).resolve().parents[1] /
                     'docs/lyte-publisher-admission.md').read_text(encoding='utf-8')
-        self.assertIn(owner.REVIEWED_PUBLISHER_COMMIT, document)
+        # Historical tables must never satisfy today's source admission.
+        current = document.split('\n## ', 2)[1]
+        self.assertIn(owner.REVIEWED_PUBLISHER_COMMIT, current.splitlines()[0])
+        rows = re.findall(r'^\| `([^`]+)` \| `([0-9a-f]{40})` \|$', current, re.MULTILINE)
         registry = {owner.PUBLISHER_PATH: owner.DYNAMIC_PUBLISHER_BLOB,
                     owner.ENTRYPOINT_PATH: owner.DYNAMIC_ENTRYPOINT_BLOB,
                     **owner.DYNAMIC_DEPENDENCY_BLOBS}
-        for path, blob in registry.items():
-            with self.subTest(path=path):
-                self.assertIn(f'| `{path}` | `{blob}` |', document)
+        self.assertCountEqual(rows, registry.items())
 
 
 class PublisherIsolation(unittest.TestCase):
