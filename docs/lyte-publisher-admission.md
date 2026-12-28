@@ -1,5 +1,65 @@
 # Canonical Lyte publisher source admission
 
+## Publisher review at `00684853aee14f1b7b1d8177178d64c65e2df38e` (2026-12-28)
+
+[A11oy #4807](https://github.com/szl-holdings/a11oy/pull/4807) merged after the
+[previous passing ownership check](https://github.com/szl-holdings/lyte-lattice/actions/runs/52213294260).
+Rechecking all 24 registered paths at the signed A11oy review commit above
+changed one Git blob from the previous review at `251b8902f9a1b5325698ce4e5017d083f147b0d9`.
+The workflow, entrypoint, Lyte publisher and 20 other dependencies are identical.
+The same 24 identities were present at `183ebca6e171e3c7d7810ac439fe4c7a55863d00`.
+
+### Finance proxy review
+
+The old `scripts/hf_finance_read_proxy.py` blob was `78168275981e8f67fd9bd3e9464ab3f803e3ee86`.
+The new blob is `49aa5eda4147149fe278171ad0ab6fbe0e813c87`. All changed bytes are inside the
+`FINANCE_PROXY` source literal. The publisher still reads the same two component
+manifests. The emitted Finance code adds a standard-library HTTP date parser,
+process-local locks and a shared cooldown after an upstream HTTP 429. It bounds
+retry hints at 300 seconds and defaults to 60 seconds. Concurrent replies cannot
+shorten an existing cooldown. A throttled data request returns 429. Readiness
+and overview probes report unavailability with 503 and may include a retry hint.
+A previous successful readiness sample can appear as dated diagnostic evidence.
+It cannot authorize a current success or override a throttled response.
+
+The Finance origin, allowed routes, request limits, component checks and
+execution-disabled response remain unchanged. The shared cooldown can suppress
+other Finance reads in the same process, even if only one route was throttled.
+It provides no coordination across processes. This source review grants no
+provider rights and makes no live deployment or runtime readiness claim. The
+backend signature, current-tip checks, 17 required checks, source graph and
+workflow validation remain mandatory. Revert this change and review the full
+closure again if a publisher identity changes.
+
+### Complete admitted closure
+
+| Admitted path | Git blob at the reviewed candidate |
+| --- | --- |
+| `.github/workflows/hf-sync.yml` | `9d19075125803361c6d6075963aceac52de71e08` |
+| `scripts/_hf_publish_vertical_flagships_v4_impl_base.py` | `419931621a3d7de4da233840762761c4207007f5` |
+| `scripts/estate_child_completion.py` | `202a41f5557fa5c9a121729e8e7b07fb271917e2` |
+| `scripts/estate_repair_dispatch.py` | `0ba5f87268c43b60cb85fd0bcc519b6be7b94633` |
+| `scripts/hf_exact_main_ownership.py` | `6e95133ac74f0d05d5372ed68022a691ceaa15c2` |
+| `scripts/hf_existing_space_guard.py` | `ebab5d507ba589bb64d01a45bf32a03c2b52cb45` |
+| `scripts/hf_finance_functional_gate.py` | `7d1d1bb9a7d44add13e7f06d8ed5904d8fddb21b` |
+| `scripts/hf_finance_projection_manifest.py` | `4d00c2d0b1005c4f23f37c810754bdeb7eff4453` |
+| `scripts/hf_finance_read_proxy.py` | `49aa5eda4147149fe278171ad0ab6fbe0e813c87` |
+| `scripts/hf_finance_research_workspace.py` | `18ba3c0a1feb776e7f12f46c5b69b6069b597180` |
+| `scripts/hf_finance_signed_workspace.py` | `febc20a7dc1391d35397bb81e38222135eb3d100` |
+| `scripts/hf_finance_workspace.py` | `6bf54deb552bdf94578cef45f84ead8a2318c3aa` |
+| `scripts/hf_flagship_runtime_contract.py` | `d9394a81a7407ca36e55ed1b068fbf11f3b2acc8` |
+| `scripts/hf_publish_lyte_enterprise.py` | `d789bf63ac8a80529069941b6fd1d66dbe460fa4` |
+| `scripts/hf_publish_vertical_flagships_v4.py` | `a880b18a9ffef789886ad1b395fbaedc562d4b81` |
+| `scripts/hf_publish_vertical_flagships_v4_impl.py` | `6fe5cd9e3616dedf949a24b03a87f6ab6434d5f3` |
+| `scripts/hf_publish_vertical_services.py` | `3f51f74299235e99d3a1fce3b1eae3163014beba` |
+| `scripts/hf_publish_vertical_services_frontier_v3.py` | `69b19505d307f22faeee49a98d11c97a58abd603` |
+| `scripts/hf_publish_vertical_services_intelligence_v4.py` | `1b70e6fdb96f71613a1fb49cbb71c274d3c68f31` |
+| `scripts/hf_sentra_khipu_runtime.py` | `f8598334c108360c5cdc0ec055d912da2763d640` |
+| `scripts/hf_sentra_upstream.py` | `30c2987acada1c0b70bf252a13506dfd873ef67b` |
+| `scripts/hf_vertical_native_presentation.py` | `a4a1b1dc0598b08438770e8771709521b28cddbb` |
+| `scripts/lyte_enterprise_live_contract.py` | `494116f65b24ea5b8a516abde31668be2248cbf4` |
+| `scripts/szl_release_guard.py` | `f6c7bc02df02076388be5fa0b6949d8929cc2ba2` |
+
 ## Reviewed-source candidate at `251b8902f9a1b5325698ce4e5017d083f147b0d9` (2026-12-28)
 
 The ownership job [161453228811 in run 52210557068](https://github.com/szl-holdings/lyte-lattice/actions/runs/52210557068/job/161453228811)
