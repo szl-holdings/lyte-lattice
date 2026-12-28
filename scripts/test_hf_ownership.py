@@ -1108,28 +1108,32 @@ class DynamicOwnershipContract(OwnershipContract):
 class ReviewedSourceAdmission(unittest.TestCase):
     def test_reviewed_commit_and_whole_workflow_identity_are_explicit(self):
         self.assertEqual(owner.REVIEWED_PUBLISHER_COMMIT,
-                         'e618056eed98899d0a681a34f53db2b808446f25')
+                         '251b8902f9a1b5325698ce4e5017d083f147b0d9')
         self.assertEqual(owner.DYNAMIC_PUBLISHER_BLOB,
-                         '4cd4fb98f32526881147574a97be93499c945b3a')
+                         'd789bf63ac8a80529069941b6fd1d66dbe460fa4')
         self.assertEqual(owner.DYNAMIC_ENTRYPOINT_BLOB,
                          'a880b18a9ffef789886ad1b395fbaedc562d4b81')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS[owner.WORKFLOW_PATH],
-                         'e8b69e8fd5ca4de4d73c46db207bb1f079dcfe4a')
+                         '9d19075125803361c6d6075963aceac52de71e08')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS['scripts/hf_publish_vertical_flagships_v4_impl.py'],
-                         'a74a106f4ff2538bdd0c1c1929bcd7ba3d9c95fa')
+                         '6fe5cd9e3616dedf949a24b03a87f6ab6434d5f3')
+        self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS['scripts/hf_finance_read_proxy.py'],
+                         '78168275981e8f67fd9bd3e9464ab3f803e3ee86')
+        self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS['scripts/hf_sentra_upstream.py'],
+                         '30c2987acada1c0b70bf252a13506dfd873ef67b')
         self.assertEqual(len(owner.DYNAMIC_DEPENDENCY_BLOBS) + 2, 24)
         self.assertEqual(owner.SOURCE_REQUIRED_CHECKS, REQUIRED_CHECKS)
 
     def test_run_46521033462_requires_the_reviewed_a11oy_workflow(self):
         """Bind the full workflow after review of the A11oy deploy job."""
         self.assertEqual(owner.REVIEWED_PUBLISHER_COMMIT,
-                         'e618056eed98899d0a681a34f53db2b808446f25')
+                         '251b8902f9a1b5325698ce4e5017d083f147b0d9')
         self.assertEqual(owner.DYNAMIC_PUBLISHER_BLOB,
-                         '4cd4fb98f32526881147574a97be93499c945b3a')
+                         'd789bf63ac8a80529069941b6fd1d66dbe460fa4')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS[owner.WORKFLOW_PATH],
-                         'e8b69e8fd5ca4de4d73c46db207bb1f079dcfe4a')
+                         '9d19075125803361c6d6075963aceac52de71e08')
         self.assertEqual(owner.DYNAMIC_DEPENDENCY_BLOBS['scripts/hf_publish_vertical_flagships_v4_impl.py'],
-                         'a74a106f4ff2538bdd0c1c1929bcd7ba3d9c95fa')
+                         '6fe5cd9e3616dedf949a24b03a87f6ab6434d5f3')
         self.assertEqual(owner.DYNAMIC_ENTRYPOINT_BLOB,
                          'a880b18a9ffef789886ad1b395fbaedc562d4b81')
         self.assertEqual(len(owner.DYNAMIC_DEPENDENCY_BLOBS) + 2, 24)
